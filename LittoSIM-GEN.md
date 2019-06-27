@@ -1,6 +1,5 @@
 # LittoSIM-GEN
 
-
 ## LittoSIM-GEN model
 
 ## LittoSIM-GEN data preparator
@@ -9,25 +8,30 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 ### Shapefiles and rasters
 
 ### LISFLOOD files
+The automatically generated file is the "bci" file that we can get from study area shapefiles (convex hull and districts). The next mapping file specifies the required parameters to make automatic generation possible.
+* **app-name** : application name, which will be used to name the points.
+* **inputs-files** : the folder containing the convex hull and district files.
+* **direction** : the side where the points will be generated (W, E, N or S).
+* **segments** : the number of points in each side.
 
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <convex-hull-to-bci>
-
 <app-name>Oleron</app-name>
-
 <input-files>oleron_output_files</input-files>
-
 <direction>W</direction>
 <segments>3</segments>
-
 <direction>S</direction>
 <segments>9</segments>
-
 </convex-hull-to-bci>
 ```
 
+This mapping file is used by the following R script. Each part of the script is commented to ease understanding.
+
 ```R
+# An R script for generating data to LittoSIM-GEN model
+# @Authors: Ahmed
+# @Description: This script generates the bci file for LISFLOOD model by reading the convex_hull and districts shapefiles
 library('XML')
 library('methods')
 library('rgdal')
@@ -35,7 +39,7 @@ library('rgeos')
 library('sp')
 library('stringr')
 
-# reading the config file
+# reading the previous config file
 config_file <- xmlTreeParse(file = 'convex_hull_to_bci.xml', useInternalNodes = TRUE);
 config_node <- xmlRoot(config_file);
 
