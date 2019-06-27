@@ -10,6 +10,23 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 
 ### LISFLOOD files
 
+```XML
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<convex-hull-to-bci>
+
+<app-name>Oleron</app-name>
+
+<input-files>oleron_output_files</input-files>
+
+<direction>W</direction>
+<segments>3</segments>
+
+<direction>S</direction>
+<segments>9</segments>
+
+</convex-hull-to-bci>
+```
+
 ```R
 library('XML')
 library('methods')
