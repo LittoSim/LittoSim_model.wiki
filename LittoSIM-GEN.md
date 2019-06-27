@@ -9,4 +9,3 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 ### Shapefiles and rasters
 
 ### LISFLOOD files
-![Convex Hull to bci](https://imgur.com/a/MI9b6Di)
