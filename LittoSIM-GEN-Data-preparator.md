@@ -8,7 +8,11 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 ### Shapefiles and rasters
 
 ### LISFLOOD files
-The automatically generated file is the "bci" file that we can get from study area shapefiles (convex hull and districts). The next mapping file specifies the required parameters to make automatic generation possible.
+The automatically generated file is the "bci" file that we can get from study area shapefiles (convex hull and districts).
+
+![Capture](https://user-images.githubusercontent.com/15381143/60424317-514d7d80-9bf0-11e9-8446-e5e7b9e74d09.PNG)
+
+The next mapping file specifies the required parameters to make automatic generation possible.
 * **app-name**: application name, which will be used to name the points.
 * **inputs-files**: the folder containing the convex hull and district files.
 * **direction**: the side where the points will be generated (W, E, N or S).
@@ -17,12 +21,12 @@ The automatically generated file is the "bci" file that we can get from study ar
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <convex-hull-to-bci>
-<app-name>Camargue</app-name>
-<input-files>camargue_output_files</input-files>
-<direction>W</direction>
-<segments>3</segments>
+<app-name>Oleron</app-name>
+<input-files>oleron_output_files</input-files>
+<direction>E</direction>
+<segments>5</segments>
 <direction>S</direction>
-<segments>9</segments>
+<segments>3</segments>
 </convex-hull-to-bci>
 ```
 
