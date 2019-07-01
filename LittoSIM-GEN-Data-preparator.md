@@ -94,7 +94,7 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 
 ```R
 # R script for generating data to LittoSIM model
-# @Authors: Ahmed
+# @Authors: Ahmed Laatabi
 # @Description: This script processes input files to adapt fields and parameters to required form based on the xml input configuration file. It also generates the following files based on districts shapefile:
 # + land_use.shp
 # + convex_hull.shp
@@ -360,93 +360,91 @@ levels(shape_file@data[attribute_output_name][[1]])[levels(shape_file@data[attri
       }
    }
 				
-				# merge spatial polygons
-				my_new_grid <- mygridshp[1,]; # to avoid raster::bind NULL issue
-				for(ix in(1:length(list_of_my_children))){
-					if(length(list_of_my_children[[ix]]) > 0){
-						new_polysp <- as(mygridshp[ix,], 'SpatialPolygons');
-						for(lx in(1:length(list_of_my_children[[ix]]))){
-							new_polysp <- gUnaryUnion(spgeom=union(new_polysp,list_of_my_children[[ix]][[lx]]));
-						}
-						new_polyspdf <- SpatialPolygonsDataFrame(new_polysp, mygridshp[ix,]@data, match.ID=FALSE);
-						my_new_grid <- raster::bind(my_new_grid, new_polyspdf);	
-					}
-					else if(mygridshp@polygons[[ix]]@area >= grid_cell_min_area){
-						my_new_grid <- raster::bind(my_new_grid, mygridshp[ix,]);
-					}
-				}
-				mygridshp <- my_new_grid[-1,]; # to avoid raster::bind NULL issue
-				mygridspolygons <- as(mygridshp, 'SpatialPolygons');
-				
-				# unit_code (Natural, Urban, ...)
-				#  N = 1, U = 2, AU = 4, A = 5, Us = 6, AUs = 7
-				mygridshp$unit_code <- rep(0,nrow(mygridshp));
-				mygridshp$unit_intersec <- rep(0,nrow(mygridshp));
-				pluspolygons <- as(urban_plan, 'SpatialPolygons');
-				for(ix in(1:length(pluspolygons))){
-					my_cells <- raster::intersect(mygridshp, pluspolygons[ix]);
-					if (!is.null(my_cells)) {
-						for(dx in(1:length(my_cells))){
-							intersec_area <- area(my_cells[dx,]);
-							if(intersec_area > my_cells[dx,]$unit_intersec){
-								mygridshp@data[mygridshp@data$unit_id == my_cells[dx,]$unit_id, 'unit_intersec'] <- intersec_area;
-								mygridshp@data[mygridshp@data$unit_id == my_cells[dx,]$unit_id, 'unit_code'] <- urban_plan[ix,]$unit_code;
-							}
-						}
-					}
-				}
+   # merge spatial polygons
+   my_new_grid <- mygridshp[1,]; # to avoid raster::bind NULL issue
+   for(ix in(1:length(list_of_my_children))){
+      if(length(list_of_my_children[[ix]]) > 0){
+         new_polysp <- as(mygridshp[ix,], 'SpatialPolygons');
+         for(lx in(1:length(list_of_my_children[[ix]]))){
+            new_polysp <- gUnaryUnion(spgeom=union(new_polysp,list_of_my_children[[ix]][[lx]]));
+         }
+         new_polyspdf <- SpatialPolygonsDataFrame(new_polysp, mygridshp[ix,]@data, match.ID=FALSE);
+         my_new_grid <- raster::bind(my_new_grid, new_polyspdf);	
+      }
+      else if(mygridshp@polygons[[ix]]@area >= grid_cell_min_area){
+         my_new_grid <- raster::bind(my_new_grid, mygridshp[ix,]);
+      }
+   }
+   mygridshp <- my_new_grid[-1,]; # to avoid raster::bind NULL issue
+   mygridspolygons <- as(mygridshp, 'SpatialPolygons');
+   # unit_code (Natural, Urban, ...)
+   #  N = 1, U = 2, AU = 4, A = 5, Us = 6, AUs = 7
+   mygridshp$unit_code <- rep(0,nrow(mygridshp));
+   mygridshp$unit_intersec <- rep(0,nrow(mygridshp));
+   pluspolygons <- as(urban_plan, 'SpatialPolygons');
+   for(ix in(1:length(pluspolygons))){
+      my_cells <- raster::intersect(mygridshp, pluspolygons[ix]);
+      if (!is.null(my_cells)) {
+         for(dx in(1:length(my_cells))){
+         intersec_area <- area(my_cells[dx,]);
+         if(intersec_area > my_cells[dx,]$unit_intersec){
+            mygridshp@data[mygridshp@data$unit_id == my_cells[dx,]$unit_id, 'unit_intersec'] <- intersec_area;
+            mygridshp@data[mygridshp@data$unit_id == my_cells[dx,]$unit_id, 'unit_code'] <- urban_plan[ix,]$unit_code;
+         }
+      }
+   }
+}
 		
-				# unit_pop (calculating each cell population)
-				mygridshp$unit_pop <- rep(0,nrow(mygridshp));
-				for(indx in(1:length(active_shape_file))){
-					dist_gridshp <- raster::intersect(mygridshp, active_shape_file[indx,]);
-					dist_blds <- raster::intersect(buildings, active_shape_file[indx,]);
-					if(!is.null(dist_blds)){
-						dist_total_area <- sum(dist_blds@data$bld_area);
-						dist_population <- as.integer(active_shape_file[indx,]$dist_pop);
-						dist_gridshp_polys <- as(dist_gridshp, 'SpatialPolygons');
-						for(ix in(1:length(dist_gridshp_polys))){
-							cell_blds <- raster::intersect(dist_gridshp_polys[ix], dist_blds);
-							if(!is.null(cell_blds)){
-								cell_total_area <- sum(cell_blds@data$bld_area);
-								mygridshp@data[mygridshp@data$unit_id == dist_gridshp[ix,]$unit_id, 'unit_pop'] <-
-												(cell_total_area / dist_total_area) * dist_population;
-							}
-						}
-					}
-				}
-				mygridshp@data$ID <- mygridshp@data$unit_id;
-				mygridshp@data$unit_pop <- as.double(mygridshp@data$unit_pop);
-				mygridshp@data$unit_code <- as.integer(mygridshp@data$unit_code);
-				processed_atts <- c('ID','unit_code','dist_code','unit_pop');
-				for(att_to_remove in names(mygridshp)){
-					if(!att_to_remove %in% processed_atts){
-						mygridshp@data[att_to_remove][[1]] <- NULL;
-					}
-				}
-				#
-				# saving grid to a shapefile
-				writeOGR(mygridshp, layer='land_use', output_folder, driver='ESRI Shapefile', overwrite_layer=TRUE);
-				print(paste('file land_use.shp has been created in',output_folder));
-				print('-------------------------');
-			}
-			# saving the shape file
-			writeOGR(shape_file, layer=output_file_without_ext, output_folder, driver='ESRI Shapefile', layer_options='RESIZE=YES', overwrite_layer=TRUE);
-			print(paste('file',output_file_name,'has been created in',output_folder));
-			print('-------------------------');
-		}
-		#############################
-		# the file is an ascii file #
-		#############################
-		else if(grepl('.asc', input_file_name)){
-			print(paste(input_file_name,'..... OK (asc file)'));
-			file.copy(paste(input_folder, input_file_name, sep='/'), paste(output_folder, output_file_name, sep='/'), overwrite=TRUE);
-			print(paste(output_file_name,'has been created in',output_folder));
-			print('-------------------------');
-		}
-	}else{ # the file does not exist in input_files folder
-		warning(paste(input_file_name, '..... not found'));
-	}
+# unit_pop (calculating each cell population)
+mygridshp$unit_pop <- rep(0,nrow(mygridshp));
+for(indx in(1:length(active_shape_file))){
+   dist_gridshp <- raster::intersect(mygridshp, active_shape_file[indx,]);
+   dist_blds <- raster::intersect(buildings, active_shape_file[indx,]);
+   if(!is.null(dist_blds)){
+      dist_total_area <- sum(dist_blds@data$bld_area);
+      dist_population <- as.integer(active_shape_file[indx,]$dist_pop);
+      dist_gridshp_polys <- as(dist_gridshp, 'SpatialPolygons');
+      for(ix in(1:length(dist_gridshp_polys))){
+         cell_blds <- raster::intersect(dist_gridshp_polys[ix], dist_blds);
+         if(!is.null(cell_blds)){
+            cell_total_area <- sum(cell_blds@data$bld_area);
+            mygridshp@data[mygridshp@data$unit_id == dist_gridshp[ix,]$unit_id, 'unit_pop'] <- (cell_total_area / dist_total_area) * dist_population;
+         }
+      }
+   }
+}
+mygridshp@data$ID <- mygridshp@data$unit_id;
+mygridshp@data$unit_pop <- as.double(mygridshp@data$unit_pop);
+mygridshp@data$unit_code <- as.integer(mygridshp@data$unit_code);
+processed_atts <- c('ID','unit_code','dist_code','unit_pop');
+for(att_to_remove in names(mygridshp)){
+   if(!att_to_remove %in% processed_atts){
+      mygridshp@data[att_to_remove][[1]] <- NULL;
+   }
+}
+#
+# saving grid to a shapefile
+writeOGR(mygridshp, layer='land_use', output_folder, driver='ESRI Shapefile', overwrite_layer=TRUE);
+print(paste('file land_use.shp has been created in',output_folder));
+print('-------------------------');
+}
+# saving the shape file
+writeOGR(shape_file, layer=output_file_without_ext, output_folder, driver='ESRI Shapefile', layer_options='RESIZE=YES', overwrite_layer=TRUE);
+print(paste('file',output_file_name,'has been created in',output_folder));
+print('-------------------------');
+}
+#############################
+# the file is an ascii file #
+#############################
+else if(grepl('.asc', input_file_name)){
+   print(paste(input_file_name,'..... OK (asc file)'));
+   file.copy(paste(input_folder, input_file_name, sep='/'), paste(output_folder, output_file_name, sep='/'), overwrite=TRUE);
+   print(paste(output_file_name,'has been created in',output_folder));
+   print('-------------------------');
+}
+}else{ # the file does not exist in input_files folder
+   warning(paste(input_file_name, '..... not found'));
+}
 }
 ```
 
@@ -477,7 +475,7 @@ This mapping file is used by the following R script. Each part of the script is 
 
 ```R
 # An R script for generating data to LittoSIM-GEN model
-# @Authors: Ahmed
+# @Authors: Ahmed Laatabi
 # @Description: This script generates the bci file for LISFLOOD model by reading the convex_hull and districts shapefiles
 library('XML')
 library('methods')
