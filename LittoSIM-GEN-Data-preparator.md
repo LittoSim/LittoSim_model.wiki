@@ -73,6 +73,7 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
    </attribute>
    <attribute output-name="type" type="string" length="20">
       <input-name>Type</input-name>
+      <replacement value="Naturel">DUNE</replacement>
       <replacement value="*">DIKE</replacement>
    </attribute>
    <attribute output-name="status" type="string" length="20">
