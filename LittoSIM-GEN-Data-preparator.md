@@ -81,7 +81,7 @@ if (directions[1] == 'E'){
       my_bound3 <- c(bounds[1,2],bounds[2,2]);
    }
 }
-# creating a triangle that englobes the two chosen directions (W and S for the example here)
+# creating a triangle that englobes the two chosen directions (E and S for the example here)
 coords 	<- matrix(c(my_bound1,my_bound2,my_bound3,my_bound1), ncol = 2, byrow=TRUE);
 spoly 	<- SpatialPolygons(list(Polygons(list(Polygon(coords)), ID = "a")), proj4string= CRS(proj4string(convex_hull)));
 # getting the intersection of the previous triangle with the convex without districts
