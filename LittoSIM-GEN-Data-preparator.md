@@ -305,64 +305,60 @@ levels(shape_file@data[attribute_output_name][[1]])[levels(shape_file@data[attri
       mygrid <- makegrid(convex_hull, cellsize = grid_cell_size);
       mygridspoints <- SpatialPoints(mygrid, proj4string = CRS(proj4string(convex_hull)));
       mygridspixels <- SpatialPixels(mygridspoints[convex_hull,]);
-				mygridspolygons <- as(mygridspixels, 'SpatialPolygons');
-				mygridspolygons <- raster::intersect(mygridspolygons, active_shape_file);
-				mygridshp <- disaggregate(mygridspolygons);
-				mygridspolygons <- as(mygridshp, 'SpatialPolygons');
-				
-				# ID
-				mygridshp$unit_id <- seq.int(nrow(mygridshp));
-				
-				##### function #####
-				get_my_first_father <- function(x){
-					if(list_of_my_father[x] == x){	return (x);	}
-					else{	return (get_my_first_father(list_of_my_father[x]));	}
-				}
-				#####
-				# for each cell, we look for other cells who are supposed to merge with it (children)
-				list_of_my_children <- vector("list", length(mygridspolygons));
-				list_of_my_father <- seq.int(length(mygridspolygons));
-				
-				for(ix in(1:length(mygridspolygons))){					
-					#for each cell smaller than X, we merge it to its neighbor of the same district
-					if(mygridshp@polygons[[ix]]@area < grid_cell_min_area){
-						my_district <- mygridshp@data[ix,'dist_code'];
-						# all cells of my district
-						my_district_cells <- mygridshp[mygridshp@data$dist_code == my_district,];
-						# who are my neighbors
-						neighbor_cells <- gTouches(mygridspolygons[ix], my_district_cells, byid=TRUE);
-						my_district_cells@data$is_neighbor = as.vector(neighbor_cells);
-						# my neighbors cells
-						my_neighbor_cells <- my_district_cells[my_district_cells@data$is_neighbor == TRUE,];
-						# who are not already my children
-						my_neighbor_cells <- my_neighbor_cells[!my_neighbor_cells$unit_id %in% 
-											unlist(lapply(list_of_my_children[[ix]], function(e) e$unit_id)),];
-						# for each cell we calculate the length of the boundaries
-						if(length(my_neighbor_cells) > 0){
-							line_length <- 0;
-							for(lx in(1:length(my_neighbor_cells))){
-								my_line <- rgeos::gIntersection(mygridshp[ix,], my_neighbor_cells[lx,], byid = TRUE);
-								if(class(my_line) == 'SpatialLines'){
-									new_line_length <- SpatialLinesLengths(my_line);
-									if(new_line_length > line_length){
-										selected_neighbor <- my_neighbor_cells[lx,];
-										line_length <- new_line_length;
-									}
-								}
-							}
-							# getting the big father
-							my_father <- get_my_first_father(selected_neighbor$unit_id);
-							list_of_my_father[ix] <- my_father;
-							list_of_my_children[[my_father]] <- c(list_of_my_children[[my_father]], mygridshp[ix,]);
-							# if I have children, they also goes to my father
-							if(length(list_of_my_children[[mygridshp[ix,]$unit_id]]) > 0){
-								list_of_my_children[[my_father]] <- c(list_of_my_children[[my_father]], 
-																	  list_of_my_children[[mygridshp[ix,]$unit_id]]);
-								list_of_my_children[mygridshp[ix,]$unit_id] <- list(NULL);
-							}
-						}					
-					}
-				}
+      mygridspolygons <- as(mygridspixels, 'SpatialPolygons');
+      mygridspolygons <- raster::intersect(mygridspolygons, active_shape_file);
+      mygridshp <- disaggregate(mygridspolygons);
+      mygridspolygons <- as(mygridshp, 'SpatialPolygons');
+      # ID
+      mygridshp$unit_id <- seq.int(nrow(mygridshp));
+      ##### function #####
+      get_my_first_father <- function(x){
+         if(list_of_my_father[x] == x){ return (x); }
+         else{ return (get_my_first_father(list_of_my_father[x])); }
+      }
+      #####
+      # for each cell, we look for other cells who are supposed to merge with it (children)
+      list_of_my_children <- vector("list", length(mygridspolygons));
+      list_of_my_father <- seq.int(length(mygridspolygons));
+      for(ix in(1:length(mygridspolygons))){					
+      #for each cell smaller than X, we merge it to its neighbor of the same district
+      if(mygridshp@polygons[[ix]]@area < grid_cell_min_area){
+         my_district <- mygridshp@data[ix,'dist_code'];
+         # all cells of my district
+         my_district_cells <- mygridshp[mygridshp@data$dist_code == my_district,];
+         # who are my neighbors
+         neighbor_cells <- gTouches(mygridspolygons[ix], my_district_cells, byid=TRUE);
+         my_district_cells@data$is_neighbor = as.vector(neighbor_cells);
+         # my neighbors cells
+         my_neighbor_cells <- my_district_cells[my_district_cells@data$is_neighbor == TRUE,];
+         # who are not already my children
+         my_neighbor_cells <- my_neighbor_cells[!my_neighbor_cells$unit_id %in% 
+         unlist(lapply(list_of_my_children[[ix]], function(e) e$unit_id)),];
+         # for each cell we calculate the length of the boundaries
+         if(length(my_neighbor_cells) > 0){
+            line_length <- 0;
+            for(lx in(1:length(my_neighbor_cells))){
+               my_line <- rgeos::gIntersection(mygridshp[ix,], my_neighbor_cells[lx,], byid = TRUE);
+               if(class(my_line) == 'SpatialLines'){
+                  new_line_length <- SpatialLinesLengths(my_line);
+                  if(new_line_length > line_length){
+                     selected_neighbor <- my_neighbor_cells[lx,];
+                     line_length <- new_line_length;
+                  }
+               }
+            }
+            # getting the big father
+            my_father <- get_my_first_father(selected_neighbor$unit_id);
+            list_of_my_father[ix] <- my_father;
+            list_of_my_children[[my_father]] <- c(list_of_my_children[[my_father]], mygridshp[ix,]);
+            # if I have children, they also goes to my father
+            if(length(list_of_my_children[[mygridshp[ix,]$unit_id]]) > 0){
+               list_of_my_children[[my_father]] <- c(list_of_my_children[[my_father]], list_of_my_children[[mygridshp[ix,]$unit_id]]);
+               list_of_my_children[mygridshp[ix,]$unit_id] <- list(NULL);
+            }
+         }					
+      }
+   }
 				
 				# merge spatial polygons
 				my_new_grid <- mygridshp[1,]; # to avoid raster::bind NULL issue
