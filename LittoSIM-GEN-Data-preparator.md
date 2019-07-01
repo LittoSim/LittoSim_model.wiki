@@ -7,6 +7,91 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 
 ### Shapefiles and rasters
 
+```XML
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<mapping>
+<input-files>oleron_input_files</input-files>
+<output-files>oleron_output_files</output-files>
+<grid-cell-size>200</grid-cell-size>
+
+<file output-name="dem.asc" input-name="mnt_oleron_2019.asc"></file>
+<file output-name="rugosity.asc" input-name="oleron.n.ascii"></file>
+<file output-name="roads.shp" input-name="Routes_ConvexHull.shp"></file>
+<file output-name="coastline.shp" input-name="tdc.shp"></file>
+<file output-name="rpp.shp" input-name="PPR.shp"></file>
+<file output-name="spa.shp" input-name="zps_sic.shp"></file>
+
+<file output-name="buildings.shp" input-name="batiments.shp">
+   <attribute output-name="bld_type" type="string" length="7">
+      <input-name>Type_Bat</input-name>
+      <replacement value="Residential">Residential</replacement>
+      <replacement value="*">Other</replacement>
+   </attribute>
+   <attribute output-name="bld_area" type="double" length="10">
+      <input-name>Surface</input-name>
+   </attribute>
+</file>
+
+<file output-name="urban_plan.shp" input-name="plu.shp">
+   <attribute output-name="unit_code" type="string" length="1">
+      <input-name>Occ_sol</input-name>
+      <replacement value="N">1</replacement>
+      <replacement value="U">2</replacement>
+      <replacement value="AU">4</replacement>
+      <replacement value="A">5</replacement>
+   </attribute>
+</file>
+
+<file output-name="districts.shp" input-name="communes_t2bassins.shp">
+   <attribute output-name="player_id" type="integer" length="1">
+      <input-name>na</input-name>
+      <generator>ID</generator>
+   </attribute>
+   <attribute output-name="dist_code" type="string" length="5">
+      <input-name>INSEE_COM</input-name>
+   </attribute>
+   <attribute output-name="dist_sname" type="string" length="10">
+      <input-name>NOM_RAC</input-name>
+   </attribute>
+   <attribute output-name="dist_lname" type="string" length="40">
+      <input-name>NOM</input-name>
+   </attribute>
+   <attribute output-name="dist_pop" type="string" length="10">
+      <input-name>POPUL</input-name>
+   </attribute>
+   <active-districts>
+      <district>sttrojan</district>
+      <district>stpierre</district>
+      <district>dolus</district>
+      <district>lechateau</district>
+   </active-districts>
+</file>
+
+<file output-name="coastal_defenses.shp" input-name="OuvragesDef_V2.shp">
+   <attribute output-name="dist_code" type="string" length="5">
+      <input-name>INSEE_COM</input-name>
+   </attribute>
+   <attribute output-name="type" type="string" length="20">
+      <input-name>Type</input-name>
+      <replacement value="*">DIKE</replacement>
+   </attribute>
+   <attribute output-name="status" type="string" length="20">
+      <input-name>Etat</input-name>
+      <replacement value="bon">GOOD</replacement>
+      <replacement value="moyen">MEDIUM</replacement>
+      <replacement value="mauvais">BAD</replacement>
+   </attribute>
+   <attribute output-name="alt" type="double" length="18">
+      <input-name>Altitude</input-name>
+   </attribute>
+   <attribute output-name="height" type="double" length="10">
+      <input-name>Hauteur</input-name>
+   </attribute>
+</file>
+</mapping>
+
+```
+
 ### LISFLOOD files
 The automatically generated file is the "bci" file that we can get from study area shapefiles (convex hull and districts).
 
