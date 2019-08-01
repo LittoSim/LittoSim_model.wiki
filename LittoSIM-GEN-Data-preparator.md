@@ -94,7 +94,7 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 
 ```R
 # R script for generating data to LittoSIM model
-# @Authors: Ahmed Laatabi
+# @Authors: 
 # @Description: This script processes input files to adapt fields and parameters to required form based on the xml input configuration file. It also generates the following files based on districts shapefile:
 # + land_use.shp
 # + convex_hull.shp
@@ -475,7 +475,7 @@ This mapping file is used by the following R script. Each part of the script is 
 
 ```R
 # An R script for generating data to LittoSIM-GEN model
-# @Authors: Ahmed Laatabi
+# @Authors: 
 # @Description: This script generates the bci file for LISFLOOD model by reading the convex_hull and districts shapefiles
 library('XML')
 library('methods')
