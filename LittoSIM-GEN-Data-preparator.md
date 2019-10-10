@@ -1,12 +1,14 @@
 # LittoSIM-GEN
+LittoSIM-GEN is a project that aims at modeling the effects of coastal flooding on inhabited areas and the impact of land use management and coastal defenses measures on the extent of flooding.
 
 ## LittoSIM-GEN model
+LittoSIM is a set of models implemented under GAMA platform allowing the distributed simulation game to run between different participants over network. The graphical interface of LittoSIM uses the features of GAMA. Communications through network use the Apache ActiveMQ wrapper1. The flooding module integrates the LISFLOOD-FP model.
 
 ## LittoSIM-GEN data preparator
-LittoSIM-GEN data preparator is a set of scripts and mapping files to transform raw data (shapefiles) gathered from different sources to a format that may be loaded into LittoSIM-GEN model inputs.
+LittoSIM-GEN data preparator is a couple of processing scripts and mapping files to transform raw data (shapefiles) gathered from different sources to a format that may be loaded into LittoSIM-GEN model inputs.
 
 ### Shapefiles and rasters
-
+#### Mapping configuration file
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <mapping>
@@ -91,7 +93,7 @@ LittoSIM-GEN data preparator is a set of scripts and mapping files to transform 
 </file>
 </mapping>
 ```
-
+#### Processing script file
 ```R
 # R script for generating data to LittoSIM model
 # @Authors: 
