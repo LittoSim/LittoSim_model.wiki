@@ -4,8 +4,8 @@ LittoSIM-GEN is a project that generalizes the LittoSIM model. LittoSIM aims at 
 ## LittoSIM-GEN model
 LittoSIM is a set of models implemented under the GAMA platform allowing the distributed simulation game to run between different participants over the network. The graphical interface of LittoSIM uses the features of GAMA. Communications through network use the Apache ActiveMQ. The flooding module integrates the LISFLOOD-FP model.
 
-## LittoSIM-GEN data preparator
-LittoSIM-GEN data preparator is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles) gathered from different sources to a format that may be loaded into LittoSIM inputs.
+## LittoSIM-GEN data compiler
+LittoSIM-GEN data compiler is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles) gathered from different sources to a format that may be loaded into LittoSIM inputs.
 
 ### Shapefiles and rasters
 #### Mapping configuration file
