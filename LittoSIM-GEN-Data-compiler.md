@@ -7,6 +7,10 @@ LittoSIM is implemented as a participatory computer game through a set of agent-
 ## LittoSIM-GEN data
 LittoSIM is a data-specific model that needs predefined data files and formats to run correctly. These files represent different spatial aspects of the study area that are deemed necessary to approach the problem of coastal flooding management.
 
+The next table lists all the necessary files to run the LittoSIM model. Files marked as primary must be downloaded from dedicated geospatial databases to provide real relevant data (districts, urban_plan, land_cover, buildings, coastal_defenses, coastline, spa, rpp, dem, and file.bdy). Some files (roads, water) are optional and can be omitted as they serve only for visualization purposes.
+
+The other files marked as secondary in the table (convex_hull, buffer_in_100m, land_use, rugosity, and file.bci) are created based on primary shapefiles using GIS and data processing techniques.
+
 |File|Type|Nature|Description|
 |----|----|------|-----------|
 |districts|shapefile|primary|the districts of the study area|
@@ -27,7 +31,7 @@ LittoSIM is a data-specific model that needs predefined data files and formats t
 |file.bdy|text|primary|a time series of the water elevation scenario|
 |file.bci|text|secondary|geographical boundaries of the domain|
 
-
+The LittoSIM model require these files to have a specified data structure as depicted in the next table. Besides theses attributes, all shapefiles have an additional automatic ID of type integer.
 
 |File|Attribute|Type|Values|Description|
 |----|---------|----|------|-----------|
@@ -51,7 +55,7 @@ LittoSIM is a data-specific model that needs predefined data files and formats t
 
 
 ## LittoSIM-GEN data compiler
-LittoSIM-GEN data compiler is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles and rasters) gathered from different sources to the structure required by LittoSIM inputs.
+LittoSIM-GEN data compiler is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles and rasters) gathered from different sources to the structure required by LittoSIM inputs (previous tables).
 
 ### Shapefiles and rasters
 #### Mapping configuration file
