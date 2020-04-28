@@ -63,17 +63,22 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 
 <mapping>
-   <app-name>rochefort</app-name>
+    <app-name>rochefort</app-name>
+    <!-- Folders to read and write files -->
     <input-files>rochefort_input_files</input-files>
     <output-files>rochefort_output_files</output-files>
+    <!-- The land use grid size. 200 means the cells will be 200mx200m -->
     <grid-cell-size>200</grid-cell-size>
-		
+
+    <!-- shape files that need no attributes. An ID of type integer is generated for each file -->
     <file output-name="roads.shp" input-name="routes.shp"></file>
     <file output-name="coastline.shp" input-name="TCH.shp"></file>
     <file output-name="rpp.shp" input-name="PPR.shp"></file>
     <file output-name="spa.shp" input-name="ZPS.shp"></file>
     <file output-name="water.shp" input-name="COURS_D_EAU.shp"></file>
 
+    <!-- Each file/attribute is read as [input-name] and renamed to [output-name] -->
+    <!-- replace replaces attribute values -->  
     <file output-name="buildings.shp" input-name="BATIMENT.shp">
         <attribute output-name="bld_type" type="string">
             <input-name>USAGE1</input-name>
@@ -139,6 +144,9 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
 	
     <file output-name="dem.asc" input-name="recalcul_mnt_val_pt.asc"></file>
 	
+    <!-- The rugosity grid is generated as a raster of nrowsxncols with a resolution,
+     based on the land_cover file. manning tags replaces each value of the land cover
+     classes with the corresponding manning coefficient -->
     <rugosity>
         <nrows>472</nrows>
         <ncols>730</ncols>
