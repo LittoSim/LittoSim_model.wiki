@@ -28,6 +28,28 @@ LittoSIM is a data-specific model that needs predefined data files and formats t
 |file.bci|text|secondary|geographical boundaries of the domain|
 
 
+
+|File|Attribute|Type|Values|Description|
+|----|---------|----|------|-----------|
+|districts|dist_code|String||unique code of the district|
+|         |dist_pop|Double||total population|
+|buildings|bld_type|String|{Residential, Other}|type of the building|	
+|         |bld_area|Double||the building area (m2)|
+|urban_plan|unit_code|Integer|[1,5]|PLU type of the area|
+|land_cover|cover_type|Integer|{111, …, 523}|CLC type (44 classes)|
+|coastal_defenses|dist_code|String||district code of the object|
+|                |type|String|{Dike, Dune}|type of the object|
+|                |status|String|{Good, Medium, Bad}|status of the object|
+|                |alt|Double||the altitude of the object|	
+|                |height|Double||height of the object|			
+|land_use|unit_code|Integer|[1,5]|type of the cell|
+|        |sub_type|Integer||sub-type of the cell|
+|        |unit_pop|Integer||the population of the cell|
+|        |dist_code|String||district code of the cell|
+|        |unit_area|Double||area of the cell (m2)|
+|        |expro_cost|Double||expropriation cost of the cell|
+
+
 ## LittoSIM-GEN data compiler
 LittoSIM-GEN data compiler is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles and rasters) gathered from different sources to the structure required by LittoSIM inputs.
 
