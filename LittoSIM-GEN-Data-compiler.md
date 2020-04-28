@@ -58,122 +58,117 @@ The LittoSIM model require these files to have a specified data structure as dep
 LittoSIM-GEN data compiler is a couple of processing script (R) and configuration (XML) files to transform raw data (shapefiles and rasters) gathered from different sources to the structure required by LittoSIM inputs (previous tables).
 
 ### Shapefiles and rasters
-#### Mapping configuration file
+#### Mapping configuration file (XML)
+
 ```XML
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 
 <mapping>
-	<app-name>rochefort</app-name>
-	<input-files>rochefort_input_files</input-files>
-	<output-files>rochefort_output_files</output-files>
-	<grid-cell-size>200</grid-cell-size>
-	<rugosity>
-		<nrows>472</nrows>
-		<ncols>730</ncols>
-		<resolution>20</resolution>
-		<manning value="111">0.15</manning>
-		<manning value="112">0.27</manning>
-		<manning value="121">0.09</manning>
-	</rugosity>
+   <app-name>rochefort</app-name>
+    <input-files>rochefort_input_files</input-files>
+    <output-files>rochefort_output_files</output-files>
+    <grid-cell-size>200</grid-cell-size>
 		
-	<file output-name="dem.asc" input-name="Charente_DEM_L93_MSL.asc"></file>
-	<file output-name="roads.shp" input-name="TRONCON_DE_ROUTE_clip.shp"></file>
-	<file output-name="coastline.shp" input-name="TCH_clip.shp"></file>
-	<file output-name="rpp.shp" input-name="ppr_clip.shp"></file>
-	<file output-name="spa.shp" input-name="sic_clip.shp"></file>
-	<file output-name="water.shp" input-name="COURS_D_EAU_clip.shp"></file>
+    <file output-name="roads.shp" input-name="routes.shp"></file>
+    <file output-name="coastline.shp" input-name="TCH.shp"></file>
+    <file output-name="rpp.shp" input-name="PPR.shp"></file>
+    <file output-name="spa.shp" input-name="ZPS.shp"></file>
+    <file output-name="water.shp" input-name="COURS_D_EAU.shp"></file>
 
-	<file output-name="buildings.shp" input-name="BATIMENT_clip.shp">
-		<attribute output-name="bld_type" type="string" length="7">
-			<input-name>USAGE1</input-name>
-			<replace value="Résidentiel">Residential</replace>
-			<replace value="*">Other</replace>
-		</attribute>
-		<attribute output-name="bld_area" type="double" length="10">
-			<input-name>Surface</input-name>
-		</attribute>
-	</file>
+    <file output-name="buildings.shp" input-name="BATIMENT.shp">
+        <attribute output-name="bld_type" type="string" length="7">
+            <input-name>USAGE1</input-name>
+            <replace value="Résidentiel">Residential</replace>
+            <replace value="*">Other</replace>
+        </attribute>
+    </file>
 
-	<file output-name="urban_plan.shp" input-name="CLC18_clip.shp">
-		<attribute output-name="unit_code" type="string" length="1">
-			<input-name>CODE_18</input-name>
-			<replace value="111">2</replace>
-			<replace value="112">2</replace>
-			<replace value="121">2</replace>
-			<replace value="122">2</replace>
-			<replace value="123">2</replace>
-			<replace value="131">2</replace>
-			<replace value="142">2</replace>
-			
-			<replace value="211">5</replace>
-			<replace value="231">5</replace>
-			<replace value="242">5</replace>
-			<replace value="243">5</replace>
-			
-			<replace value="311">1</replace>
-			<replace value="411">1</replace>
-			<replace value="421">1</replace>
-			<replace value="423">1</replace>
-			<replace value="511">1</replace>
-			<replace value="512">1</replace>
-			<replace value="522">1</replace>
-		</attribute>
-	</file>
+    <file output-name="urban_plan.shp" input-name="sig_agglo_PLU_ZONE_URBA_c.shp">
+        <attribute output-name="unit_code" type="string" length="1">
+            <input-name>typezone</input-name>
+            <replace value="N">1</replace>
+            <replace value="NA">1</replace>
+            <replace value="Nh">1</replace>
+            <replace value="Nj">1</replace>
+            <replace value="Nr">1</replace>
+            <replace value="U">2</replace>
+            <replace value="UA">2</replace>
+            <replace value="AU">4</replace>
+            <replace value="AUb">4</replace>
+            <replace value="AUc">4</replace>
+            <replace value="A">5</replace>
+            <replace value="Ax">5</replace>
+            <replace value="AUs">7</replace>
+        </attribute>
+    </file>
 	
-	<file output-name="land_cover.shp" input-name="CLC18_clip.shp">
-		<attribute output-name="cover_type" type="string" length="1">
-			<input-name>CODE_18</input-name>
-		</attribute>
-	</file>
+    <file output-name="land_cover.shp" input-name="CLC18_FR.shp">
+        <attribute output-name="cover_type" type="string" length="1">
+	    <input-name>CODE_18</input-name>
+        </attribute>
+    </file>
 	
-	<file output-name="districts.shp" input-name="COMMUNE_clip_m.shp">
-		<attribute output-name="player_id" type="integer" length="1">
-			<input-name>na</input-name>
-			<generate>ID</generate>
-		</attribute>
-		<attribute output-name="dist_code" type="string" length="5">
-			<input-name>INSEE_COM</input-name>
-		</attribute>
-		<attribute output-name="dist_sname" type="string" length="10">
-			<input-name>NOM_RAC</input-name>
-		</attribute>
-		<attribute output-name="dist_lname" type="string" length="40">
-			<input-name>NOM</input-name>
-		</attribute>
-		<attribute output-name="dist_pop" type="string" length="10">
-			<input-name>POPULATION</input-name>
-		</attribute>
-		<active-districts>
-			<district>rochefort</district>
-			<district>stlaurent</district>
-			<district>stnazaire</district>
-			<district>porbarq</district>
-		</active-districts>
-	</file>
+    <file output-name="districts.shp" input-name="COMMUNE_clip_m_Charente2.shp">
+        <attribute output-name="dist_code" type="string" length="5">
+            <input-name>INSEE_COM</input-name>
+        </attribute>
+    </file>
 
-	<file output-name="coastal_defenses.shp" input-name="defense_de_cotes.shp">
-		<attribute output-name="dist_code" type="string" length="5">
-			<input-name>INSEE_COM</input-name>
-		</attribute>
-		<attribute output-name="type" type="string" length="20">
-			<input-name>type_de_de</input-name>
-			<replace value="Naturel">DUNE</replace>
-			<replace value="*">DIKE</replace>
-		</attribute>
-		<attribute output-name="status" type="string" length="20">
-			<input-name>nature_def</input-name>
-			<replace value="*">GOOD</replace>
-		</attribute>
-		<attribute output-name="alt" type="double" length="18">
-			<input-name>code_type_</input-name>
-		</attribute>
-		<attribute output-name="height" type="double" length="10">
-			<input-name>code_terra</input-name>
-		</attribute>
-	</file>
+    <file output-name="coastal_defenses.shp" input-name="defense_cote1_JS_nonull.shp">
+        <attribute output-name="dist_code" type="string" length="5">
+            <input-name>GroupID</input-name>
+        </attribute>
+        <attribute output-name="type" type="string" length="20">
+            <input-name>Position</input-name>
+            <replace value="Digue levee">DIKE</replace>
+            <replace value="*">DUNE</replace>
+        </attribute>
+        <attribute output-name="status" type="string" length="20">
+            <input-name>etat</input-name>
+            <replace value="*">GOOD</replace>
+        </attribute>
+        <attribute output-name="alt" type="double" length="18">
+            <input-name>MAX_POINT_</input-name>
+        </attribute>
+        <attribute output-name="height" type="double" length="10">
+            <input-name>Height</input-name>
+        </attribute>
+    </file>
+	
+    <file output-name="dem.asc" input-name="recalcul_mnt_val_pt.asc"></file>
+	
+    <rugosity>
+        <nrows>472</nrows>
+        <ncols>730</ncols>
+        <resolution>20</resolution>
+        <manning value="111">0.12</manning>
+	<manning value="112">0.12</manning>
+	<manning value="121">0.12</manning>
+	<manning value="122">0.12</manning>
+	<manning value="123">0.12</manning>
+	<manning value="131">0.04</manning>
+	<manning value="142">0.03</manning>
+		
+	<manning value="211">0.032</manning>
+	<manning value="231">0.04</manning>
+	<manning value="242">0.06</manning>
+	<manning value="243">0.04</manning>
+		
+        <manning value="311">0.15</manning>
+		
+        <manning value="411">0.055</manning>
+	<manning value="421">0.055</manning>
+	<manning value="423">0.025</manning>
+	
+	<manning value="511">0.025</manning>
+	<manning value="512">0.025</manning>
+	<manning value="522">0.025</manning>
+	<manning value="523">0.02</manning>
+    </rugosity>
 </mapping>
 ```
-#### Processing script file
+
+#### Processing script file (R)
 ```R
 #############################################################################
 # R script for generating data to the LittoSIM model						#
