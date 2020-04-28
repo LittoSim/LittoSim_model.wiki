@@ -7,27 +7,25 @@ LittoSIM is implemented as a participatory computer game through a set of agent-
 ## LittoSIM-GEN data
 LittoSIM is a data-specific model that needs predefined data files and formats to run correctly. These files represent different spatial aspects of the study area that are deemed necessary to approach the problem of coastal flooding management.
 
-|______________________________________________________________________________________________________|
-|File	          |Type	     |Nature	|Description                                                   | 
-|districts	  |shapefile |primary	|the districts of the study area                               |
-|convex_hull	  |shapefile |secondary	|a rectangular buffer enveloping the study area                |
-|buffer_in_100m	  |shapefile |secondary	|a buffer of 100m inside the districts’ shape                  |
-|land_use	  |shapefile |secondary	|a grid of land use and planning cells                         |
-|urban_plan	  |shapefile |primary	|the local urban plan (PLU: Plan Local d’Urbanisme) specifying |
-                                        |the town planning                                             |
-|land_cover	  |shapefile |primary	|the Corine Land Cover (CLC) specifying the land cover type    |
-|buildings	  |shapefile |primary	|the buildings of the study area                               |
-|roads	          |shapefile |primary	|lines representing principal roads (optional)                 |
-|water	          |shapefile |primary	|lines representing principal rivers (optional)                |
-|coastline	  |shapefile |primary	|a line representing the coast                                 |
-|coastal_defenses |shapefile |primary	|dunes and dikes protecting the coast                          |
-|spa	          |shapefile |primary	|natural and special protected areas                           |
-|rpp	          |shapefile |primary	|the risk prevention plan of flooding risk areas               |
-|dem	          |raster    |primary	|the digital elevation model (soil altitude) grid              |
-|rugosity	  |raster    |secondary	|soil roughness (resistance to water) grid                     |
-|file.bdy	  |text	     |primary	|a time series of the water elevation scenario                 |
-|file.bci	  |text	     |secondary	|geographical boundaries of the domain                         |
-|------------------------------------------------------------------------------------------------------|
+|File|Type|Nature|Description|
+|----|----|------|-----------|
+|districts|shapefile|primary|the districts of the study area|
+|convex_hull|shapefile|secondary|a rectangular buffer enveloping the study area|
+|buffer_in_100m|shapefile|secondary|a buffer of 100m inside the districts’ shape|
+|land_use|shapefile|secondary|a grid of land use and planning cells|
+|urban_plan|shapefile|primary|the local urban plan (PLU: Plan Local d’Urbanisme) specifying the town planning|
+|land_cover|shapefile|primary|the Corine Land Cover (CLC) specifying the land cover type|
+|buildings|shapefile|primary|the buildings of the study area|
+|roads|shapefile|primary|lines representing principal roads (optional)|
+|water|shapefile|primary|lines representing principal rivers (optional)|
+|coastline|shapefile |primary|a line representing the coast|
+|coastal_defenses|shapefile |primary|dunes and dikes protecting the coast|
+|spa|shapefile|primary|natural and special protected areas|
+|rpp|shapefile|primary|the risk prevention plan of flooding risk areas|
+|dem|raster|primary|the digital elevation model (soil altitude) grid|
+|rugosity|raster|secondary|soil roughness (resistance to water) grid|
+|file.bdy|text|primary|a time series of the water elevation scenario|
+|file.bci|text|secondary|geographical boundaries of the domain|
 
 
 ## LittoSIM-GEN data compiler
