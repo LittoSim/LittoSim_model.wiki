@@ -37,8 +37,7 @@ The LittoSIM model require these files to have a specified data structure as dep
 |----|---------|----|------|-----------|
 |districts|dist_code|String||unique code of the district|
 |         |dist_pop|Double||total population|
-|buildings|bld_type|String|{Residential, Other}|type of the building|	
-|         |bld_area|Double||the building area (m2)|
+|buildings|bld_type|String|{Residential, Other}|type of the building|
 |urban_plan|unit_code|Integer|[1,5]|PLU type of the area|
 |land_cover|cover_type|Integer|{111, …, 523}|CLC type (44 classes)|
 |coastal_defenses|dist_code|String||district code of the object|
@@ -76,7 +75,7 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
     <file output-name="water.shp" input-name="COURS_D_EAU.shp"></file>
 
     <file output-name="buildings.shp" input-name="BATIMENT.shp">
-        <attribute output-name="bld_type" type="string" length="7">
+        <attribute output-name="bld_type" type="string">
             <input-name>USAGE1</input-name>
             <replace value="Résidentiel">Residential</replace>
             <replace value="*">Other</replace>
@@ -84,7 +83,7 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
     </file>
 
     <file output-name="urban_plan.shp" input-name="sig_agglo_PLU_ZONE_URBA_c.shp">
-        <attribute output-name="unit_code" type="string" length="1">
+        <attribute output-name="unit_code" type="string">
             <input-name>typezone</input-name>
             <replace value="N">1</replace>
             <replace value="NA">1</replace>
@@ -103,34 +102,37 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
     </file>
 	
     <file output-name="land_cover.shp" input-name="CLC18_FR.shp">
-        <attribute output-name="cover_type" type="string" length="1">
+        <attribute output-name="cover_type" type="string">
 	    <input-name>CODE_18</input-name>
         </attribute>
     </file>
-	
+    
     <file output-name="districts.shp" input-name="COMMUNE_clip_m_Charente2.shp">
-        <attribute output-name="dist_code" type="string" length="5">
-            <input-name>INSEE_COM</input-name>
-        </attribute>
+        <attribute output-name="dist_code" type="string">
+	    <input-name>INSEE_COM</input-name>
+	</attribute>
+	<attribute output-name="dist_pop" type="integer">
+	    <input-name>POPULATION</input-name>
+	</attribute>
     </file>
 
     <file output-name="coastal_defenses.shp" input-name="defense_cote1_JS_nonull.shp">
-        <attribute output-name="dist_code" type="string" length="5">
+        <attribute output-name="dist_code" type="string">
             <input-name>GroupID</input-name>
         </attribute>
-        <attribute output-name="type" type="string" length="20">
+        <attribute output-name="type" type="string">
             <input-name>Position</input-name>
             <replace value="Digue levee">DIKE</replace>
             <replace value="*">DUNE</replace>
         </attribute>
-        <attribute output-name="status" type="string" length="20">
+        <attribute output-name="status" type="string">
             <input-name>etat</input-name>
             <replace value="*">GOOD</replace>
         </attribute>
-        <attribute output-name="alt" type="double" length="18">
+        <attribute output-name="alt" type="double">
             <input-name>MAX_POINT_</input-name>
         </attribute>
-        <attribute output-name="height" type="double" length="10">
+        <attribute output-name="height" type="double">
             <input-name>Height</input-name>
         </attribute>
     </file>
