@@ -806,3 +806,4 @@ Download and remove ".txt" extensions:
 
 [Convex_hull-to-Lisflood_bci.R.txt](https://github.com/LittoSim/LittoSim_model/files/4553011/Convex_hull-to-Lisflood_bci.R.txt)
 
+Resulted files can be consulted in the project repository : https://github.com/LittoSim/LittoSim_model/tree/LittoDev/includes
