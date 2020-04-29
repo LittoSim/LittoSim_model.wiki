@@ -122,6 +122,13 @@ The following XML file is conceived to allow the structuration and the mapping (
 	<attribute output-name="dist_pop" type="integer">
 	    <input-name>POPULATION</input-name>
 	</attribute>
+        <!-- codes of the active districts (the area that will be played in the game) -->
+        <active-districts>
+            <district>17299</district>
+            <district>17353</district>
+            <district>17375</district>
+            <district>17484</district>
+        </active-districts>
     </file>
 
     <file output-name="coastal_defenses.shp" input-name="defense_cote1_JS_nonull.shp">
