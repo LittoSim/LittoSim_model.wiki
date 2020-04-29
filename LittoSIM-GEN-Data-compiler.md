@@ -675,11 +675,11 @@ Copying the dem file and generating the convex hull so save.
 ```
 
 ### LISFLOOD files
-The generated file is the "bci" file that we get from the characteristics (boundaries) of some study area shapefiles (convex hull and districts).
+The following configuration and script files are used to generate the "bci" file that we get from the characteristics (boundaries) of the convex hull and districts of the study area.
 
 ![Capture](https://user-images.githubusercontent.com/15381143/80583784-f6073a00-8a10-11ea-9bbc-2b7e327e4143.png)
 
-The configuration file specifies the required parameters to make the automatic generation possible.
+The configuration file specifies the required parameters to run the automatic generation:
 * **app-name**: application name, which will be used to name the points.
 * **inputs-files**: the folder containing the convex hull and district files.
 * **direction**: the side where the segments will be located (W, E, N or S).
@@ -704,13 +704,11 @@ This configuration file is used by the following R script to extract boundaries 
 
 ```R
 #############################################################################
-# R script for generating data to the LittoSIM model						#
-# @Authors: Ahmed Laatabi													#
-# @Description: this script generates the bci file for Lisflood model		#
-# by reading the convex_hull and districts shapefiles and parameters from 	#
-# the XML input configuration file:
-# It also generates the following files:									#
-#	+ 															#
+# R script for generating the bci file for the LISFLOOD model.   	    #
+# @Authors: Ahmed Laatabi       					    #
+# @Description: this script generates the bci file for Lisflood model	    #
+# by reading the convex_hull and districts shapefiles and parameters from   #
+# the XML input configuration file.                                         #
 #############################################################################
 library('XML')
 library('methods')
@@ -730,45 +728,48 @@ if(!file.exists(input_folder)){
 }
 
 # reading parameters : the number and the direction of BCI segments
-app_name 	<- xmlValue(xmlElementsByTagName(el = config_node, 'app-name')[[1]]);
-lista 		<- xmlElementsByTagName(el = config_node, 'direction');
-directions 	<- c(xmlValue(lista[[1]]), xmlValue(lista[[2]]));
-lista 		<- xmlElementsByTagName(el = config_node, 'segments');
+app_name <- xmlValue(xmlElementsByTagName(el = config_node, 'app-name')[[1]]);
+lista <- xmlElementsByTagName(el = config_node, 'direction');
+directions <- c(xmlValue(lista[[1]]), xmlValue(lista[[2]]));
+lista <- xmlElementsByTagName(el = config_node, 'segments');
 my_segments <- as.integer(c(xmlValue(lista[[1]]), xmlValue(lista[[2]])));
 
 # shapefiles 
 convex_hull <- readOGR(dsn = input_folder, layer = 'convex_hull', verbose=FALSE);
 districts <- readOGR(dsn = input_folder, layer = 'districts', verbose=FALSE);
 
+# getting the boundaries of the convex hull
 bounds <- convex_hull@bbox;
 
-if (directions[1] == 'E'){
-	my_bound1 <- c(bounds[1,2],bounds[2,1]);
-	my_bound2 <- c(bounds[1,2],bounds[2,2]);
-	if (directions[2] == 'S'){
-		my_bound3 <- c(bounds[1,1],bounds[2,1]);
-	} else{ # N
-		my_bound3 <- c(bounds[1,1],bounds[2,2]);
-	}
-} else{ # W
-	my_bound1 <- c(bounds[1,1],bounds[2,1]);
-	my_bound2 <- c(bounds[1,1],bounds[2,2]);
-	if (directions[2] == 'S'){
-		my_bound3 <- c(bounds[1,2],bounds[2,1]);
-	} else{ # N
-		my_bound3 <- c(bounds[1,2],bounds[2,2]);
-	}
+if (directions[1] == 'E'){ # if east
+   my_bound1 <- c(bounds[1,2],bounds[2,1]);
+   my_bound2 <- c(bounds[1,2],bounds[2,2]);
+   if (directions[2] == 'S'){ # if south
+      my_bound3 <- c(bounds[1,1],bounds[2,1]);
+   } else{ # if north
+      my_bound3 <- c(bounds[1,1],bounds[2,2]);
+   }
+} else{ # if west
+   my_bound1 <- c(bounds[1,1],bounds[2,1]);
+   my_bound2 <- c(bounds[1,1],bounds[2,2]);
+   if (directions[2] == 'S'){ # south
+      my_bound3 <- c(bounds[1,2],bounds[2,1]);
+   } else{ # north
+      my_bound3 <- c(bounds[1,2],bounds[2,2]);
+   }
 }
 
-coords 		<- matrix(c(my_bound1,my_bound2,my_bound3,my_bound1), ncol = 2, byrow=TRUE);
-spoly 		<- SpatialPolygons(list(Polygons(list(Polygon(coords)), ID = "a")), proj4string= CRS(proj4string(convex_hull)));
-my_shapes 	<- disaggregate (raster::intersect(spoly, convex_hull - districts));
-my_shp 		<- my_shapes[1,];
+# a matrix of the four bounds
+coords <- matrix(c(my_bound1,my_bound2,my_bound3,my_bound1), ncol = 2, byrow=TRUE);
+# a spatial polygon of the four bounds
+spoly <- SpatialPolygons(list(Polygons(list(Polygon(coords)), ID = "a")), proj4string= CRS(proj4string(convex_hull)));
+my_shapes <- disaggregate (raster::intersect(spoly, convex_hull - districts));
+my_shp <- my_shapes[1,];
 
 for (ix in (2:length(my_shapes))){
-	if(my_shapes@polygons[[ix]]@area > my_shp@polygons[[1]]@area){
-		my_shp <- my_shapes[ix,];
-	}
+   if(my_shapes@polygons[[ix]]@area > my_shp@polygons[[1]]@area){
+      my_shp <- my_shapes[ix,];
+   }
 }
 
 bounds <- my_shp@bbox;
@@ -778,13 +779,17 @@ yinterv <- (bounds[2,2] - bounds[2,1]) / my_segments[1]; # E or W
 str_to_save <- "";
 bnd <- bounds[2,2];
 for (ix in(1:my_segments[1])){
-	str_to_save <- paste(str_to_save, directions[1], '\t\t', as.integer(bnd), '\t\t', as.integer(bnd - yinterv), '\t\tHVAR', '\t\t', directions[1] , '_', app_name, ix, '\n', sep='');
-	bnd <- bnd - yinterv;
+   str_to_save <- paste(str_to_save, directions[1], '\t\t', as.integer(bnd),
+         '\t\t', as.integer(bnd - yinterv), '\t\tHVAR', '\t\t', directions[1] , '_',
+            app_name, ix, '\n', sep='');
+   bnd <- bnd - yinterv;
 }
 bnd <- bounds[1,2];
 for (ix in(1:my_segments[2])){
-	str_to_save <- paste(str_to_save, directions[2], '\t\t', as.integer(bnd), '\t\t', as.integer(bnd - xinterv), '\t\tHVAR', '\t\t', directions[2] , '_', app_name, ix, '\n', sep=''); 
-	bnd <- bnd - xinterv;
+   str_to_save <- paste(str_to_save, directions[2], '\t\t', as.integer(bnd),
+         '\t\t', as.integer(bnd - xinterv), '\t\tHVAR', '\t\t', directions[2] ,
+         '_', app_name, ix, '\n', sep=''); 
+   bnd <- bnd - xinterv;
 }
 
 writeLines(str_to_save, paste(app_name,".bci",sep=''));
