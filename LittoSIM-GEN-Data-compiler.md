@@ -49,8 +49,6 @@ The LittoSIM model require these files to have a specified data structure as dep
 |        |sub_type|Integer||sub-type of the cell|
 |        |unit_pop|Integer||the population of the cell|
 |        |dist_code|String||district code of the cell|
-|        |unit_area|Double||area of the cell (m2)|
-|        |expro_cost|Double||expropriation cost of the cell|
 
 
 ## LittoSIM-GEN data compiler
@@ -58,8 +56,13 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
 
 ### Shapefiles and rasters
 #### Mapping configuration file (XML)
+The following XML file is conceived to allow the structuration and the mapping (linking) between input and output data. XML tags make the correspondance between input files/attributes, their output format/name, and precise the transformations to make. 
 
 ```XML
+<!-- @Authors: Ahmed Laatabi
+     @Description: This file stores the structures and the
+     mapping of LittoSIM input and output data -->
+
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 
 <mapping>
@@ -179,6 +182,8 @@ LittoSIM-GEN data compiler is a couple of processing script (R) and configuratio
 ```
 
 #### Processing script file (R)
+The following processing script reads the previous configuration file and transforms source data according to the target structure and to the set of transformations to make.
+
 ```R
 #############################################################################
 # R script for generating data to the LittoSIM model						#
