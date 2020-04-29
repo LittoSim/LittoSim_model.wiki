@@ -796,3 +796,13 @@ writeLines(str_to_save, paste(app_name,".bci",sep=''));
 ```
 
 ## Download
+Download and remove ".txt" extensions:
+
+[mapping_rochefort.xml.txt](https://github.com/LittoSim/LittoSim_model/files/4553007/mapping_rochefort.xml.txt)
+
+[LittoGen-Data.R.txt](https://github.com/LittoSim/LittoSim_model/files/4553006/LittoGen-Data.R.txt)
+
+[convex_hull_to_bci.xml.txt](https://github.com/LittoSim/LittoSim_model/files/4553015/convex_hull_to_bci.xml.txt)
+
+[Convex_hull-to-Lisflood_bci.R.txt](https://github.com/LittoSim/LittoSim_model/files/4553011/Convex_hull-to-Lisflood_bci.R.txt)
+
